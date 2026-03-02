@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sofyane - Digital Universe</title>
+    <style>
+        /* ستايل أساسي للخلفية المهيبة */
+        body, html {
+            margin: 0;
+            padding: 0;
+            width: 100%;
+            height: 100%;
+            overflow: hidden; /* باش مايبانش السكرول */
+            background-color: #0a0e17; /* لون فضاء مظلم */
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: #fff;
+        }
+
+        /* تأثير الخلفية الحية (Gradient Animation) */
+        body::before {
+            content: '';
+            position: absolute;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle at center, #1a253a 0%, #0a0e17 70%);
+            animation: backgroundPulse 10s infinite alternate;
+            z-index: -1;
+        }
+
+        @keyframes backgroundPulse {
+            0% { transform: translate(-25%, -25%) scale(1); }
+            100% { transform: translate(-20%, -20%) scale(1.1); }
+        }
+
+        /* حاوية المحتوى */
+        .intro-container {
+            text-align: center;
+            opacity: 0;
+            animation: fadeInContent 2s forwards 1s; /* كاتبنا بشوية */
+            z-index: 10;
+        }
+
+        @keyframes fadeInContent {
+            to { opacity: 1; }
+        }
+
+        /* ستايل الروبوت الخيالي (Pulsing Effect) */
+        .robot-icon {
+            width: 150px;
+            height: 150px;
+            /* 👇 👇 👇 👇 👇 حط رابط تصويرة الروبوت ديالك هنا 👇 👇 👇 👇 👇 */
+            background-image: url('https://i.imgur.com/8K7M6H5.png'); /* مثال لروبوت خيالي جودته عالية */
+            background-size: contain;
+            background-repeat: no-repeat;
+            background-position: center;
+            margin: 0 auto 30px auto;
+            filter: drop-shadow(0 0 15px #00d2ff); /* توهج أزرق */
+            animation: robotFloat 4s infinite ease-in-out;
+        }
+
+        @keyframes robotFloat {
+            0%, 100% { transform: translateY(0) scale(1); filter: drop-shadow(0 0 15px #00d2ff); }
+            50% { transform: translateY(-15px) scale(1.05); filter: drop-shadow(0 0 25px #00d2ff); }
+        }
+
+        /* النص الترحيبي (Typing Effect style) */
+        .welcome-text {
+            font-size: 24px;
+            font-weight: bold;
+            margin-bottom: 40px;
+            text-shadow: 0 0 10px #fff;
+            min-height: 1.2em; /* باش مايتحركش السطر ملي يبدا يتكتب */
+        }
+
+        /* زر الدخول المهيب */
+        .enter-btn {
+            background: transparent;
+            border: 2px solid #00d2ff;
+            color: #00d2ff;
+            padding: 15px 40px;
+            font-size: 18px;
+            font-weight: bold;
+            border-radius: 30px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 0 10px rgba(0, 210, 255, 0.3);
+        }
+
+        .enter-btn:hover {
+            background-color: #00d2ff;
+            color: #0a0e17;
+            box-shadow: 0 0 30px #00d2ff;
+            transform: scale(1.05);
+        }
+
+        /* تأثير "اللمعان" على الزر */
+        .enter-btn::after {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: rgba(255, 255, 255, 0.2);
+            transform: rotate(45deg);
+            animation: btnShine 3s infinite;
+        }
+
+        @keyframes btnShine {
+            0% { left: -50%; top: -50%; }
+            100% { left: 150%; top: 150%; }
+        }
+
+        /* شاشة المحتوى الرئيسي (مخفية فالأول) */
+        #main-content {
+            display: none;
+            opacity: 0;
+            transition: opacity 1s ease;
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            background: white; /* تقدر تبدلها بستايلك لقديم */
+            color: black;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 20;
+        }
+
+    </style>
+</head>
+<body>
+
+    <div class="intro-container" id="intro-screen">
+        <div class="robot-icon"></div>
+        <div class="welcome-text" id="typing-text"></div>
+        <button class="enter-btn" onclick="enterSite()">دخول</button>
+    </div>
+
+    <div id="main-content">
+        <h1>مرحبا بيك فالعالم الرقمي ديال سفيان! 🚀</h1>
+        <p>هنا غايكون المحتوى ديالك اللي صاوبنا قبل.</p>
+    </div>
+
+    <script>
+        // كود تأثير الكتابة (Typing Effect)
+        const textToType = "مرحبا.. نتا دبا فموقع سفيان.. عالم من الخيال الرقمي.";
+        const typingSpeed = 100; // السرعة بالملي ثانية
+        let charIndex = 0;
+        const textElement = document.getElementById("typing-text");
+
+        function typeWriter() {
+            if (charIndex < textToType.length) {
+                textElement.innerHTML += textToType.charAt(charIndex);
+                charIndex++;
+                setTimeout(typeWriter, typingSpeed);
+            }
+        }
+
+        // كود لتشغيل تأثير الكتابة بعد دقيقة من تحميل الصفحة
+        window.onload = function() {
+            setTimeout(typeWriter, 1500); // تسنى 1.5 ثانية عاد ابدا يكتب
+        };
+
+        // كود زر الدخول
+        function enterSite() {
+            const introScreen = document.getElementById("intro-screen");
+            const mainContent = document.getElementById("main-content");
+
+            // اختفاء الـ Intro بشوية
+            introScreen.style.transition = "opacity 1s ease";
+            introScreen.style.opacity = "0";
+
+            setTimeout(() => {
+                introScreen.style.display = "none";
+                mainContent.style.display = "flex";
+                setTimeout(() => {
+                    mainContent.style.opacity = "1";
+                }, 100);
+            }, 1000);
+        }
+    </script>
+</body>
+</html>
+
+
